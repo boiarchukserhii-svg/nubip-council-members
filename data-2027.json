@@ -1,0 +1,57 @@
+{
+  "period": 2027,
+  "baseline_defenses": 1,
+  "once_defenses": 1,
+  "persons": [
+    {
+      "person_id": "p_rsvr_309_1",
+      "name": "ШЕВЧЕНКО Лариса Василівна"
+    },
+    {
+      "person_id": "p_rsvr_309_2",
+      "name": "ЛІХАНОВ Артур Федорович"
+    },
+    {
+      "person_id": "p_rsvr_309_3",
+      "name": "БОНДАРЬ Валерія Іванівна"
+    }
+  ],
+  "defenses": [
+    {
+      "defense_id": "d_rsvr_309",
+      "date": "2027-01-22",
+      "candidate": "ЛОПАТЬКА Серафима Костянтиновича",
+      "candidate_original": "ЛОПАТЬКА Серафима Костянтиновича",
+      "candidate_display": "ЛОПАТЬКО Серафим Костянтинович",
+      "specialty": "101 Екологія",
+      "council": "РСВР 309",
+      "topic": "Екологічна оцінка впливу наночастинок біогенних металів на компоненти агроценозу",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-lopatka-serafyma-kostyantynovycha-na-temu-ekolohichna-otsinka-vplyvu"
+    }
+  ],
+  "participation": [
+    {
+      "person_id": "p_rsvr_309_1",
+      "defense_id": "d_rsvr_309",
+      "role": "chair",
+      "name_source": "ШЕВЧЕНКО Лариса Василівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-lopatka-serafyma-kostyantynovycha-na-temu-ekolohichna-otsinka-vplyvu"
+    },
+    {
+      "person_id": "p_rsvr_309_2",
+      "defense_id": "d_rsvr_309",
+      "role": "reviewer",
+      "name_source": "ЛІХАНОВ Артур Федорович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-lopatka-serafyma-kostyantynovycha-na-temu-ekolohichna-otsinka-vplyvu"
+    },
+    {
+      "person_id": "p_rsvr_309_3",
+      "defense_id": "d_rsvr_309",
+      "role": "reviewer",
+      "name_source": "БОНДАРЬ Валерія Іванівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-lopatka-serafyma-kostyantynovycha-na-temu-ekolohichna-otsinka-vplyvu"
+    }
+  ],
+  "issues": [],
+  "fetch_errors": []
+}
