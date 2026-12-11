@@ -61,7 +61,16 @@ async function load(){
  $("error").hidden=$("retry").hidden=true;
  try{
   const {period,file}=prepareArchive(await fetchJson("periods.json"));
-  database=validate(await fetchJson(file),period);defenses=new Map(database.defenses.map(d=>[d.defense_id,d]));
+  const [registry,withdrawn]=await Promise.all([fetchJson(file),window.defenseWithdrawals.load()]);
+  database=validate(registry,period);
+  const removed=new Set(database.defenses.filter(record=>window.defenseWithdrawals.contains(withdrawn,record)).map(record=>record.defense_id));
+  database.defenses=database.defenses.filter(record=>!removed.has(record.defense_id));
+  database.participation=database.participation.filter(member=>!removed.has(member.defense_id));
+  if(removed.size){
+   const participants=new Set(database.participation.map(member=>member.person_id));
+   database.persons=database.persons.filter(person=>participants.has(person.person_id));
+  }
+  defenses=new Map(database.defenses.map(d=>[d.defense_id,d]));
   participationByPerson=new Map(database.persons.map(p=>[p.person_id,[]]));
   for(const m of database.participation)participationByPerson.get(m.person_id).push({...m,defense:defenses.get(m.defense_id)});
   people=database.persons.map(p=>({...p,memberships:participationByPerson.get(p.person_id)}));
