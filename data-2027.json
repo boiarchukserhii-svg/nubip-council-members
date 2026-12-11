@@ -1,7 +1,7 @@
 {
   "period": 2027,
-  "baseline_defenses": 3,
-  "once_defenses": 3,
+  "baseline_defenses": 2,
+  "once_defenses": 2,
   "persons": [
     {
       "person_id": "p_rsvr_309_1",
@@ -26,14 +26,6 @@
     {
       "person_id": "p_rsvr_307_3",
       "name": "ЯВОРСЬКА Валентина Олександрівна"
-    },
-    {
-      "person_id": "p_rsvr_308_1",
-      "name": "БАЙДАЛА Вікторія Володимирівна"
-    },
-    {
-      "person_id": "p_rsvr_308_2",
-      "name": "МІРЗОЄВА Тетяна Володимирівна"
     }
   ],
   "defenses": [
@@ -47,17 +39,6 @@
       "council": "РСВР 307",
       "topic": "Формування організованих товарних ринків України в умовах повоєнного стану",
       "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-zanizdry-arkadiya-serhiyovycha-na-temu-formuvannya-orhanizovanykh-tovarnykh"
-    },
-    {
-      "defense_id": "d_rsvr_308",
-      "date": "2027-01-21",
-      "candidate": "ІВАНОВСЬКОГО Андрія Володимировича",
-      "candidate_original": "ІВАНОВСЬКОГО Андрія Володимировича",
-      "candidate_display": "ІВАНОВСЬКИЙ Андрій Володимирович",
-      "specialty": "051 Економіка",
-      "council": "РСВР 308",
-      "topic": "Економічний механізм функціонування ринку зерна в Україні",
-      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-ivanovskoho-andriya-volodymyrovycha-na-temu-ekonomichnyy-mekhanizm"
     },
     {
       "defense_id": "d_rsvr_309",
@@ -113,27 +94,6 @@
       "role": "reviewer",
       "name_source": "ЯВОРСЬКА Валентина Олександрівна",
       "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-zanizdry-arkadiya-serhiyovycha-na-temu-formuvannya-orhanizovanykh-tovarnykh"
-    },
-    {
-      "person_id": "p_rsvr_308_1",
-      "defense_id": "d_rsvr_308",
-      "role": "chair",
-      "name_source": "БАЙДАЛА Вікторія Володимирівна",
-      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-ivanovskoho-andriya-volodymyrovycha-na-temu-ekonomichnyy-mekhanizm"
-    },
-    {
-      "person_id": "p_rsvr_308_2",
-      "defense_id": "d_rsvr_308",
-      "role": "reviewer",
-      "name_source": "МІРЗОЄВА Тетяна Володимирівна",
-      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-ivanovskoho-andriya-volodymyrovycha-na-temu-ekonomichnyy-mekhanizm"
-    },
-    {
-      "person_id": "p_rsvr_307_2",
-      "defense_id": "d_rsvr_308",
-      "role": "reviewer",
-      "name_source": "ТОМАШЕВСЬКА Ольга Анатоліївна",
-      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-ivanovskoho-andriya-volodymyrovycha-na-temu-ekonomichnyy-mekhanizm"
     }
   ],
   "issues": [],
