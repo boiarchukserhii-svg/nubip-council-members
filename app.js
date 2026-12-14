@@ -18,7 +18,7 @@ function validate(data,period){
  return data;
 }
 const requestedYear=new URLSearchParams(location.search).get("year");
-let archiveYear=null;
+let selectedYear=null;
 async function fetchJson(path){
  const response=await fetch(path,{cache:"no-cache"});
  if(!response.ok)throw Error("Не вдалося завантажити "+(path==="periods.json"?"перелік років.":"базу за вибраний рік."));
@@ -40,16 +40,28 @@ function prepareArchive({current,years}){
  $("archiveEmpty").hidden=archived.length>0;
  $("archiveEmpty").textContent="Архівних років поки немає. Дані за "+current+" рік доступні в поточному довіднику.";
  $("openArchive").disabled=false;
- if(requestedYear!==null&&requestedYear!==String(current)&&!archived.includes(Number(requestedYear))){
+ if(requestedYear!==null&&!entries.some(([year])=>year===requestedYear)){
   $("archiveBanner").hidden=false;
   $("archivePeriod").textContent="Архів за вибраний рік недоступний.";
   throw Error("У переліку архіву немає вибраного року.");
  }
- archiveYear=archived.includes(Number(requestedYear))?Number(requestedYear):null;
- const period=archiveYear??current;
- $("archiveBanner").hidden=archiveYear===null;
+ const period=requestedYear===null?current:Number(requestedYear);
+ selectedYear=period===current?null:period;
+ const isArchived=period<current;
+ $("archiveBanner").hidden=!isArchived;
  $("archivePeriod").textContent="Архів за "+period+" рік";
- $("periodLabel").textContent=archiveYear?"Архів · "+period:period;
+ $("periodLabel").textContent=isArchived?"Архів · "+period:period;
+ const picker=$("registryYear");
+ if(picker){
+  picker.replaceChildren(...entries.sort(([a],[b])=>Number(b)-Number(a)).map(([year])=>new Option(year,year)));
+  picker.value=String(period);
+  picker.disabled=false;
+  picker.onchange=()=>{
+   const next=new URL(location.href);
+   next.search=picker.value===String(current)?"":"?year="+picker.value;
+   location.assign(next);
+  };
+ }
  $("overview").setAttribute("aria-label","Підсумки за "+period+" рік");
  return {period,file:years[period]};
 }
@@ -78,12 +90,14 @@ async function load(){
   $("chairsTotal").textContent=database.participation.filter(m=>m.role==="chair").length;
   $("reviewersTotal").textContent=database.participation.filter(m=>m.role==="reviewer").length;
   $("specialty").replaceChildren(new Option("Усі спеціальності",""),...Array.from(new Set(database.defenses.map(d=>d.specialty).filter(Boolean))).sort(collator.compare).map(s=>new Option(s,s)));
-  $("dataDate").textContent="Базу перевірено "+new Intl.DateTimeFormat("uk-UA",{timeZone:"Europe/Kyiv"}).format(new Date(database.checked_at));
+  const checkedAt=new Date(database.checked_at);
+  $("dataDate").hidden=!Number.isFinite(checkedAt.getTime());
+  if(!$("dataDate").hidden)$("dataDate").textContent="Базу перевірено "+new Intl.DateTimeFormat("uk-UA",{timeZone:"Europe/Kyiv"}).format(checkedAt);
   restoreFilters();render();
  }catch(error){$("error").textContent=error.message+" Перевірте з’єднання та спробуйте знову.";$("error").hidden=$("retry").hidden=false;$("resultCount").textContent="База недоступна";}
 }
 function restoreFilters(){const params=new URLSearchParams(location.search);for(const id of ["search","role","specialty","sort"]){const value=params.get(id);if(value!==null&&(id==="search"||Array.from($(id).options).some(o=>o.value===value)))$(id).value=value;}}
-function saveFilters(){const params=new URLSearchParams();if(archiveYear!==null)params.set("year",archiveYear);for(const id of ["search","role","specialty","sort"]){const value=$(id).value;if(value&&(id!=="sort"||value!=="name"))params.set(id,value);}history.replaceState(null,"",location.pathname+(params.size?"?"+params:"")+location.hash);}
+function saveFilters(){const params=new URLSearchParams();if(selectedYear!==null)params.set("year",selectedYear);for(const id of ["search","role","specialty","sort"]){const value=$(id).value;if(value&&(id!=="sort"||value!=="name"))params.set(id,value);}history.replaceState(null,"",location.pathname+(params.size?"?"+params:"")+location.hash);}
 function matches(person){
  const query=normalize($("search").value),role=$("role").value,specialty=$("specialty").value;
  const tokens=query.split(" ").filter(Boolean);
