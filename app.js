@@ -69,19 +69,63 @@ for(const [dialog,open,close] of [["statistics","openStatistics","closeStatistic
  $(open).onclick=()=>$(dialog).showModal();
  $(close).onclick=()=>$(dialog).close();
 }
+const defenseFeedUrl="/nubip-defenses/data.json";
+function mergeDefenseFeed(registry,feed,withdrawn){
+ const councilKey=value=>String(value??"").trim().match(/^РСВР\s+([1-9]\d*)$/iu)?.[1];
+ const urlKey=value=>new URL(value).pathname.replace(/\/$/,"");
+ const keyOf=record=>councilKey(record.council)||urlKey(record.source_url);
+ const removedUrls=new Set((feed?.withdrawn??[]).filter(item=>allowedSource(item.url)).map(item=>urlKey(item.url)));
+ const records=new Map(registry.defenses.filter(item=>!window.defenseWithdrawals.contains(withdrawn,item)&&!removedUrls.has(urlKey(item.source_url))).map(item=>[keyOf(item),item]));
+ const people=new Map(registry.persons.map(person=>[person.person_id,person]));
+ const personIds=new Map();
+ for(const person of people.values())if(!personIds.has(normalize(person.name)))personIds.set(normalize(person.name),person.person_id);
+ const participation=registry.participation.slice();
+ const memberships=new Map();
+ for(const member of participation){
+  const roles=memberships.get(member.defense_id)??new Set();
+  roles.add(member.role);
+  memberships.set(member.defense_id,roles);
+ }
+ for(const item of feed?.items??[]){
+  const code=councilKey(item.council);
+  if(!code||!allowedSource(item.url)||!item.person||!/^\d{4}-\d{2}-\d{2}$/.test(item.date))continue;
+  const key=code;
+  if(withdrawn.has(code)||removedUrls.has(urlKey(item.url))||!item.date.startsWith(registry.period+"-")){
+   records.delete(key);
+   continue;
+  }
+  const existing=records.get(key);
+  const record={...existing,defense_id:existing?.defense_id??"feed-rsvr-"+code,council:"РСВР "+code,date:item.date,
+   source_url:item.url,candidate:item.person,candidate_display:existing?.candidate_display||item.person_display||item.person,
+   specialty:item.specialty||existing?.specialty||"",topic:item.topic||existing?.topic||""};
+  records.set(key,record);
+  const existingRoles=memberships.get(record.defense_id)??new Set();
+  for(const member of item.council_members??[]){
+   if(!Object.hasOwn(roleNames,member.role)||!member.name?.trim()||existingRoles.has(member.role))continue;
+   const name=member.name.trim(),normalized=normalize(name);
+   let person_id=personIds.get(normalized);
+   if(!person_id){
+    person_id="feed-person:"+normalized;
+    personIds.set(normalized,person_id);
+    people.set(person_id,{person_id,name});
+   }
+   if(!participation.some(row=>row.person_id===person_id&&row.defense_id===record.defense_id&&row.role===member.role)){
+    participation.push({person_id,defense_id:record.defense_id,role:member.role,name_source:name,source_url:item.url});
+   }
+  }
+ }
+ const defenses=[...records.values()],ids=new Set(defenses.map(record=>record.defense_id));
+ const activeParticipation=participation.filter(member=>ids.has(member.defense_id));
+ const activePeople=new Set(activeParticipation.map(member=>member.person_id));
+ const freshest=Date.parse(feed?.updated_at)>=(Date.parse(registry.checked_at)||0)?feed.updated_at:registry.checked_at;
+ return {...registry,checked_at:freshest,defenses,participation:activeParticipation,persons:[...people.values()].filter(person=>activePeople.has(person.person_id))};
+}
 async function load(){
  $("error").hidden=$("retry").hidden=true;
  try{
   const {period,file}=prepareArchive(await fetchJson("periods.json"));
-  const [registry,withdrawn]=await Promise.all([fetchJson(file),window.defenseWithdrawals.load()]);
-  database=validate(registry,period);
-  const removed=new Set(database.defenses.filter(record=>window.defenseWithdrawals.contains(withdrawn,record)).map(record=>record.defense_id));
-  database.defenses=database.defenses.filter(record=>!removed.has(record.defense_id));
-  database.participation=database.participation.filter(member=>!removed.has(member.defense_id));
-  if(removed.size){
-   const participants=new Set(database.participation.map(member=>member.person_id));
-   database.persons=database.persons.filter(person=>participants.has(person.person_id));
-  }
+  const [registry,withdrawn,feed]=await Promise.all([fetchJson(file),window.defenseWithdrawals.load(),fetchJson(defenseFeedUrl).catch(()=>null)]);
+  database=validate(mergeDefenseFeed(validate(registry,period),Array.isArray(feed?.items)?feed:null,withdrawn),period);
   defenses=new Map(database.defenses.map(d=>[d.defense_id,d]));
   participationByPerson=new Map(database.persons.map(p=>[p.person_id,[]]));
   for(const m of database.participation)participationByPerson.get(m.person_id).push({...m,defense:defenses.get(m.defense_id)});
