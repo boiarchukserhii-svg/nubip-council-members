@@ -62,7 +62,7 @@ function prepareArchive({current,years}){
  const isArchived=period<current;
  $("archiveBanner").hidden=!isArchived;
  $("archivePeriod").textContent="Архів за "+period+" рік";
- $("periodLabel").textContent=isArchived?"Архів · "+period:period+" рік";$("periodLabel").hidden=false;
+ $("periodLabel").textContent="";$("periodLabel").hidden=true;
  const picker=$("registryYear");
  if(picker){
   picker.replaceChildren(...entries.sort(([a],[b])=>Number(b)-Number(a)).map(([year])=>new Option(year,year)));
