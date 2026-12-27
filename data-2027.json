@@ -26,6 +26,110 @@
     {
       "person_id": "p_rsvr_307_3",
       "name": "ЯВОРСЬКА Валентина Олександрівна"
+    },
+    {
+      "person_id": "feed-person:амеліна світлана миколаївна",
+      "name": "АМЕЛІНА Світлана Миколаївна"
+    },
+    {
+      "person_id": "feed-person:васюк оксана вікторівна",
+      "name": "ВАСЮК Оксана Вікторівна"
+    },
+    {
+      "person_id": "feed-person:зуєнко неля олександрівна",
+      "name": "ЗУЄНКО Неля Олександрівна"
+    },
+    {
+      "person_id": "feed-person:яра олена сергіївна",
+      "name": "ЯРА Олена Сергіївна"
+    },
+    {
+      "person_id": "feed-person:дейнега марина андріївна",
+      "name": "ДЕЙНЕГА Марина Андріївна"
+    },
+    {
+      "person_id": "feed-person:улютіна олена анатоліївна",
+      "name": "УЛЮТІНА Олена Анатоліївна"
+    },
+    {
+      "person_id": "feed-person:супрун дар'я миколаївна",
+      "name": "СУПРУН Дар’я Миколаївна"
+    },
+    {
+      "person_id": "feed-person:григоренко тетяна володимирівна",
+      "name": "ГРИГОРЕНКО Тетяна Володимирівна"
+    },
+    {
+      "person_id": "feed-person:піддубний олексій юрійович",
+      "name": "ПІДДУБНИЙ Олексій Юрійович"
+    },
+    {
+      "person_id": "feed-person:слюсаренко сергій вікторович",
+      "name": "СЛЮСАРЕНКО Сергій Вікторович"
+    },
+    {
+      "person_id": "feed-person:канарик юлія сергіївна",
+      "name": "КАНАРИК Юлія Сергіївна"
+    },
+    {
+      "person_id": "feed-person:заблодський микола миколайович",
+      "name": "ЗАБЛОДСЬКИЙ Микола Миколайович"
+    },
+    {
+      "person_id": "feed-person:кривоносов валерій єгорович",
+      "name": "КРИВОНОСОВ Валерій Єгорович"
+    },
+    {
+      "person_id": "feed-person:петренко андрій володимирович",
+      "name": "ПЕТРЕНКО Андрій Володимирович"
+    },
+    {
+      "person_id": "feed-person:лабенко олександр миколайович",
+      "name": "ЛАБЕНКО Олександр Миколайович"
+    },
+    {
+      "person_id": "feed-person:негода юлія володимирівна",
+      "name": "НЕГОДА Юлія Володимирівна"
+    },
+    {
+      "person_id": "feed-person:долженко інна іванівна",
+      "name": "ДОЛЖЕНКО Інна Іванівна"
+    },
+    {
+      "person_id": "feed-person:вдовенко наталія михайлівна",
+      "name": "ВДОВЕНКО Наталія Михайлівна"
+    },
+    {
+      "person_id": "feed-person:лазебник вікторія вікторівна",
+      "name": "ЛАЗЕБНИК Вікторія Вікторівна"
+    },
+    {
+      "person_id": "feed-person:нагорний віталій володимирович",
+      "name": "НАГОРНИЙ Віталій Володимирович"
+    },
+    {
+      "person_id": "feed-person:бондаренко валерій михайлович",
+      "name": "БОНДАРЕНКО Валерій Михайлович"
+    },
+    {
+      "person_id": "feed-person:барилович олена михайлівна",
+      "name": "БАРИЛОВИЧ Олена Михайлівна"
+    },
+    {
+      "person_id": "feed-person:луцій олександр павлович",
+      "name": "ЛУЦІЙ Олександр Павлович"
+    },
+    {
+      "person_id": "feed-person:рябчик алла володимирівна",
+      "name": "РЯБЧИК Алла Володимирівна"
+    },
+    {
+      "person_id": "feed-person:талавиря микола петрович",
+      "name": "ТАЛАВИРЯ Микола Петрович"
+    },
+    {
+      "person_id": "feed-person:вакуленко віталій леонідович",
+      "name": "ВАКУЛЕНКО Віталій Леонідович"
     }
   ],
   "defenses": [
@@ -38,21 +142,252 @@
       "specialty": "076 Підприємництво та торгівля",
       "council": "РСВР 307",
       "topic": "Формування організованих товарних ринків України в умовах повоєнного стану",
-      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-zanizdry-arkadiya-serhiyovycha-na-temu-formuvannya-orhanizovanykh-tovarnykh"
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-zanizdry-arkadiya-serhiyovycha-na-temu-formuvannya-orhanizovanykh-tovarnykh",
+      "time": "10:00"
     },
     {
       "defense_id": "d_rsvr_309",
-      "date": "2027-01-22",
+      "date": "2027-02-19",
       "candidate": "ЛОПАТЬКА Серафима Костянтиновича",
       "candidate_original": "ЛОПАТЬКА Серафима Костянтиновича",
       "candidate_display": "ЛОПАТЬКО Серафим Костянтинович",
       "specialty": "101 Екологія",
       "council": "РСВР 309",
       "topic": "Екологічна оцінка впливу наночастинок біогенних металів на компоненти агроценозу",
-      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-lopatka-serafyma-kostyantynovycha-na-temu-ekolohichna-otsinka-vplyvu"
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-lopatka-serafyma-kostyantynovycha-na-temu-ekolohichna-otsinka-vplyvu",
+      "time": "10:00"
+    },
+    {
+      "defense_id": "feed-rsvr-317",
+      "council": "РСВР 317",
+      "date": "2027-02-11",
+      "time": "10:00",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-syuy-pey-na-temu-formuvannya-inshomovnoyi-kompetentnosti-studentiv",
+      "candidate": "СЮЙ Пей",
+      "candidate_display": "СЮЙ Пей",
+      "specialty": "011 Освітні, педагогічні науки",
+      "topic": "Формування іншомовної компетентності студентів технічних коледжів засобами метакогнітивних стратегій навчання"
+    },
+    {
+      "defense_id": "feed-rsvr-314",
+      "council": "РСВР 314",
+      "date": "2027-02-15",
+      "time": "10:00",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-savchenka-volodymyra-svyatoslavovycha-na-temu-administratyvno-pravovi-zasady",
+      "candidate": "САВЧЕНКА Володимира Святославовича",
+      "candidate_display": "САВЧЕНКА Володимира Святославовича",
+      "specialty": "081 Право",
+      "topic": "Адміністративно-правові засади забезпечення інформаційної безпеки в умовах воєнних загроз в Україні"
+    },
+    {
+      "defense_id": "feed-rsvr-310",
+      "council": "РСВР 310",
+      "date": "2027-02-16",
+      "time": "10:00",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-drachuk-oleksandry-viktorivny-na-temu-profesiyna-pidhotovka-maybutnikh",
+      "candidate": "ДРАЧУК Олександри Вікторівни",
+      "candidate_display": "ДРАЧУК Олександри Вікторівни",
+      "specialty": "015 Професійна освіта (за спеціалізаціями)",
+      "topic": "Професійна підготовка майбутніх соціальних працівників до роботи з громадянами похилого віку"
+    },
+    {
+      "defense_id": "feed-rsvr-313",
+      "council": "РСВР 313",
+      "date": "2027-02-17",
+      "time": "13:00",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-mykhalskoho-dmytra-yuriyovycha-na-temu-publichno-pravova-okhorona",
+      "candidate": "МИХАЛЬСЬКОГО Дмитра Юрійовича",
+      "candidate_display": "МИХАЛЬСЬКОГО Дмитра Юрійовича",
+      "specialty": "081 Право",
+      "topic": "Публічно-правова охорона інтелектуальної власності в Україні"
+    },
+    {
+      "defense_id": "feed-rsvr-312",
+      "council": "РСВР 312",
+      "date": "2027-02-18",
+      "time": "10:00",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-kolisnyka-oleha-viktorovycha-na-temu-pidvyshchennya-enerhoefektyvnosti",
+      "candidate": "КОЛІСНИКА Олега Вікторовича",
+      "candidate_display": "КОЛІСНИКА Олега Вікторовича",
+      "specialty": "141 Електроенергетика, електротехніка та електромеханіка",
+      "topic": "Підвищення енергоефективності вітрогенератора з вертикальною віссю обертання при використанні каналів конфузорного типу"
+    },
+    {
+      "defense_id": "feed-rsvr-318",
+      "council": "РСВР 318",
+      "date": "2027-02-25",
+      "time": "10:00",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-trokhymtsya-bohdana-viktorovycha-na-temu-opodatkuvannya-prybutku",
+      "candidate": "ТРОХИМЦЯ Богдана Вікторовича",
+      "candidate_display": "ТРОХИМЦЯ Богдана Вікторовича",
+      "specialty": "071 Облік і оподаткування",
+      "topic": "Оподаткування прибутку контрольованих іноземних компаній в Україні в умовах євроінтеграції"
+    },
+    {
+      "defense_id": "feed-rsvr-316",
+      "council": "РСВР 316",
+      "date": "2027-03-03",
+      "time": "10:00",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-stepantsya-ihorya-pavlovycha-na-temu-formuvannya-marketynhovykh-stratehiy",
+      "candidate": "СТЕПАНЦЯ Ігоря Павловича",
+      "candidate_display": "СТЕПАНЦЯ Ігоря Павловича",
+      "specialty": "075 Маркетинг",
+      "topic": "Формування маркетингових стратегій підприємств на ринку засобів захисту рослин"
+    },
+    {
+      "defense_id": "feed-rsvr-311",
+      "council": "РСВР 311",
+      "date": "2027-04-02",
+      "time": "10:00",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-dunina-maksyma-yevhenovycha-na-temu-upravlinnya-diyalnistyu-pidpryyemstv-na",
+      "candidate": "ДУНІНА Максима Євгеновича",
+      "candidate_display": "ДУНІНА Максима Євгеновича",
+      "specialty": "075 Маркетинг",
+      "topic": "Управління діяльністю підприємств на засадах холістичного маркетингу"
+    },
+    {
+      "defense_id": "feed-rsvr-315",
+      "council": "РСВР 315",
+      "date": "2027-04-02",
+      "time": "12:00",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-sydorenka-oleksiya-mykolayovycha-na-temu-marketynh-partnerskykh-vidnosyn",
+      "candidate": "СИДОРЕНКА Олексія Миколайовича",
+      "candidate_display": "СИДОРЕНКА Олексія Миколайовича",
+      "specialty": "075 Маркетинг",
+      "topic": "Маркетинг партнерських відносин переробних підприємств аграрної сфери"
+    },
+    {
+      "defense_id": "feed-rsvr-319",
+      "council": "РСВР 319",
+      "date": "2027-04-02",
+      "time": "14:00",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-chertinova-viktora-oleksandrovycha-na-temu-formuvannya-stratehiyi-prosuvannya",
+      "candidate": "ЧЕРТІНОВА Віктора Олександровича",
+      "candidate_display": "ЧЕРТІНОВА Віктора Олександровича",
+      "specialty": "075 Маркетинг",
+      "topic": "Формування стратегії просування будівельних послуг для сільськогосподарських підприємств"
     }
   ],
   "participation": [
+    {
+      "person_id": "p_rsvr_307_1",
+      "defense_id": "d_rsvr_307",
+      "role": "chair",
+      "name_source": "РАДЬКО Віталій Іванович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-zanizdry-arkadiya-serhiyovycha-na-temu-formuvannya-orhanizovanykh-tovarnykh"
+    },
+    {
+      "person_id": "p_rsvr_307_2",
+      "defense_id": "d_rsvr_307",
+      "role": "reviewer",
+      "name_source": "ТОМАШЕВСЬКА Ольга Анатоліївна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-zanizdry-arkadiya-serhiyovycha-na-temu-formuvannya-orhanizovanykh-tovarnykh"
+    },
+    {
+      "person_id": "p_rsvr_307_3",
+      "defense_id": "d_rsvr_307",
+      "role": "reviewer",
+      "name_source": "ЯВОРСЬКА Валентина Олександрівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-zanizdry-arkadiya-serhiyovycha-na-temu-formuvannya-orhanizovanykh-tovarnykh"
+    },
+    {
+      "person_id": "feed-person:амеліна світлана миколаївна",
+      "defense_id": "feed-rsvr-317",
+      "role": "chair",
+      "name_source": "АМЕЛІНА Світлана Миколаївна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-syuy-pey-na-temu-formuvannya-inshomovnoyi-kompetentnosti-studentiv"
+    },
+    {
+      "person_id": "feed-person:васюк оксана вікторівна",
+      "defense_id": "feed-rsvr-317",
+      "role": "reviewer",
+      "name_source": "ВАСЮК Оксана Вікторівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-syuy-pey-na-temu-formuvannya-inshomovnoyi-kompetentnosti-studentiv"
+    },
+    {
+      "person_id": "feed-person:зуєнко неля олександрівна",
+      "defense_id": "feed-rsvr-317",
+      "role": "reviewer",
+      "name_source": "ЗУЄНКО Неля Олександрівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-syuy-pey-na-temu-formuvannya-inshomovnoyi-kompetentnosti-studentiv"
+    },
+    {
+      "person_id": "feed-person:яра олена сергіївна",
+      "defense_id": "feed-rsvr-314",
+      "role": "chair",
+      "name_source": "ЯРА Олена Сергіївна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-savchenka-volodymyra-svyatoslavovycha-na-temu-administratyvno-pravovi-zasady"
+    },
+    {
+      "person_id": "feed-person:дейнега марина андріївна",
+      "defense_id": "feed-rsvr-314",
+      "role": "reviewer",
+      "name_source": "ДЕЙНЕГА Марина Андріївна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-savchenka-volodymyra-svyatoslavovycha-na-temu-administratyvno-pravovi-zasady"
+    },
+    {
+      "person_id": "feed-person:улютіна олена анатоліївна",
+      "defense_id": "feed-rsvr-314",
+      "role": "reviewer",
+      "name_source": "УЛЮТІНА Олена Анатоліївна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-savchenka-volodymyra-svyatoslavovycha-na-temu-administratyvno-pravovi-zasady"
+    },
+    {
+      "person_id": "feed-person:супрун дар'я миколаївна",
+      "defense_id": "feed-rsvr-310",
+      "role": "chair",
+      "name_source": "СУПРУН Дар’я Миколаївна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-drachuk-oleksandry-viktorivny-na-temu-profesiyna-pidhotovka-maybutnikh"
+    },
+    {
+      "person_id": "feed-person:григоренко тетяна володимирівна",
+      "defense_id": "feed-rsvr-310",
+      "role": "reviewer",
+      "name_source": "ГРИГОРЕНКО Тетяна Володимирівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-drachuk-oleksandry-viktorivny-na-temu-profesiyna-pidhotovka-maybutnikh"
+    },
+    {
+      "person_id": "feed-person:піддубний олексій юрійович",
+      "defense_id": "feed-rsvr-313",
+      "role": "chair",
+      "name_source": "ПІДДУБНИЙ Олексій Юрійович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-mykhalskoho-dmytra-yuriyovycha-na-temu-publichno-pravova-okhorona"
+    },
+    {
+      "person_id": "feed-person:слюсаренко сергій вікторович",
+      "defense_id": "feed-rsvr-313",
+      "role": "reviewer",
+      "name_source": "СЛЮСАРЕНКО Сергій Вікторович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-mykhalskoho-dmytra-yuriyovycha-na-temu-publichno-pravova-okhorona"
+    },
+    {
+      "person_id": "feed-person:канарик юлія сергіївна",
+      "defense_id": "feed-rsvr-313",
+      "role": "reviewer",
+      "name_source": "КАНАРИК Юлія Сергіївна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-mykhalskoho-dmytra-yuriyovycha-na-temu-publichno-pravova-okhorona"
+    },
+    {
+      "person_id": "feed-person:заблодський микола миколайович",
+      "defense_id": "feed-rsvr-312",
+      "role": "chair",
+      "name_source": "ЗАБЛОДСЬКИЙ Микола Миколайович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-kolisnyka-oleha-viktorovycha-na-temu-pidvyshchennya-enerhoefektyvnosti"
+    },
+    {
+      "person_id": "feed-person:кривоносов валерій єгорович",
+      "defense_id": "feed-rsvr-312",
+      "role": "reviewer",
+      "name_source": "КРИВОНОСОВ Валерій Єгорович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-kolisnyka-oleha-viktorovycha-na-temu-pidvyshchennya-enerhoefektyvnosti"
+    },
+    {
+      "person_id": "feed-person:петренко андрій володимирович",
+      "defense_id": "feed-rsvr-312",
+      "role": "reviewer",
+      "name_source": "ПЕТРЕНКО Андрій Володимирович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-kolisnyka-oleha-viktorovycha-na-temu-pidvyshchennya-enerhoefektyvnosti"
+    },
     {
       "person_id": "p_rsvr_309_1",
       "defense_id": "d_rsvr_309",
@@ -75,27 +410,112 @@
       "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-lopatka-serafyma-kostyantynovycha-na-temu-ekolohichna-otsinka-vplyvu"
     },
     {
-      "person_id": "p_rsvr_307_1",
-      "defense_id": "d_rsvr_307",
+      "person_id": "feed-person:лабенко олександр миколайович",
+      "defense_id": "feed-rsvr-318",
       "role": "chair",
-      "name_source": "РАДЬКО Віталій Іванович",
-      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-zanizdry-arkadiya-serhiyovycha-na-temu-formuvannya-orhanizovanykh-tovarnykh"
+      "name_source": "ЛАБЕНКО Олександр Миколайович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-trokhymtsya-bohdana-viktorovycha-na-temu-opodatkuvannya-prybutku"
     },
     {
-      "person_id": "p_rsvr_307_2",
-      "defense_id": "d_rsvr_307",
+      "person_id": "feed-person:негода юлія володимирівна",
+      "defense_id": "feed-rsvr-318",
       "role": "reviewer",
-      "name_source": "ТОМАШЕВСЬКА Ольга Анатоліївна",
-      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-zanizdry-arkadiya-serhiyovycha-na-temu-formuvannya-orhanizovanykh-tovarnykh"
+      "name_source": "НЕГОДА Юлія Володимирівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-trokhymtsya-bohdana-viktorovycha-na-temu-opodatkuvannya-prybutku"
     },
     {
-      "person_id": "p_rsvr_307_3",
-      "defense_id": "d_rsvr_307",
+      "person_id": "feed-person:долженко інна іванівна",
+      "defense_id": "feed-rsvr-318",
       "role": "reviewer",
-      "name_source": "ЯВОРСЬКА Валентина Олександрівна",
-      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-zanizdry-arkadiya-serhiyovycha-na-temu-formuvannya-orhanizovanykh-tovarnykh"
+      "name_source": "ДОЛЖЕНКО Інна Іванівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-trokhymtsya-bohdana-viktorovycha-na-temu-opodatkuvannya-prybutku"
+    },
+    {
+      "person_id": "feed-person:вдовенко наталія михайлівна",
+      "defense_id": "feed-rsvr-316",
+      "role": "chair",
+      "name_source": "ВДОВЕНКО Наталія Михайлівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-stepantsya-ihorya-pavlovycha-na-temu-formuvannya-marketynhovykh-stratehiy"
+    },
+    {
+      "person_id": "feed-person:лазебник вікторія вікторівна",
+      "defense_id": "feed-rsvr-316",
+      "role": "reviewer",
+      "name_source": "ЛАЗЕБНИК Вікторія Вікторівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-stepantsya-ihorya-pavlovycha-na-temu-formuvannya-marketynhovykh-stratehiy"
+    },
+    {
+      "person_id": "feed-person:нагорний віталій володимирович",
+      "defense_id": "feed-rsvr-316",
+      "role": "reviewer",
+      "name_source": "НАГОРНИЙ Віталій Володимирович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-stepantsya-ihorya-pavlovycha-na-temu-formuvannya-marketynhovykh-stratehiy"
+    },
+    {
+      "person_id": "feed-person:бондаренко валерій михайлович",
+      "defense_id": "feed-rsvr-311",
+      "role": "chair",
+      "name_source": "БОНДАРЕНКО Валерій Михайлович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-dunina-maksyma-yevhenovycha-na-temu-upravlinnya-diyalnistyu-pidpryyemstv-na"
+    },
+    {
+      "person_id": "feed-person:барилович олена михайлівна",
+      "defense_id": "feed-rsvr-311",
+      "role": "reviewer",
+      "name_source": "БАРИЛОВИЧ Олена Михайлівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-dunina-maksyma-yevhenovycha-na-temu-upravlinnya-diyalnistyu-pidpryyemstv-na"
+    },
+    {
+      "person_id": "feed-person:лазебник вікторія вікторівна",
+      "defense_id": "feed-rsvr-311",
+      "role": "reviewer",
+      "name_source": "ЛАЗЕБНИК Вікторія Вікторівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-dunina-maksyma-yevhenovycha-na-temu-upravlinnya-diyalnistyu-pidpryyemstv-na"
+    },
+    {
+      "person_id": "feed-person:бондаренко валерій михайлович",
+      "defense_id": "feed-rsvr-315",
+      "role": "chair",
+      "name_source": "БОНДАРЕНКО Валерій Михайлович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-sydorenka-oleksiya-mykolayovycha-na-temu-marketynh-partnerskykh-vidnosyn"
+    },
+    {
+      "person_id": "feed-person:луцій олександр павлович",
+      "defense_id": "feed-rsvr-315",
+      "role": "reviewer",
+      "name_source": "ЛУЦІЙ Олександр Павлович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-sydorenka-oleksiya-mykolayovycha-na-temu-marketynh-partnerskykh-vidnosyn"
+    },
+    {
+      "person_id": "feed-person:рябчик алла володимирівна",
+      "defense_id": "feed-rsvr-315",
+      "role": "reviewer",
+      "name_source": "РЯБЧИК Алла Володимирівна",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-sydorenka-oleksiya-mykolayovycha-na-temu-marketynh-partnerskykh-vidnosyn"
+    },
+    {
+      "person_id": "feed-person:бондаренко валерій михайлович",
+      "defense_id": "feed-rsvr-319",
+      "role": "chair",
+      "name_source": "БОНДАРЕНКО Валерій Михайлович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-chertinova-viktora-oleksandrovycha-na-temu-formuvannya-stratehiyi-prosuvannya"
+    },
+    {
+      "person_id": "feed-person:талавиря микола петрович",
+      "defense_id": "feed-rsvr-319",
+      "role": "reviewer",
+      "name_source": "ТАЛАВИРЯ Микола Петрович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-chertinova-viktora-oleksandrovycha-na-temu-formuvannya-stratehiyi-prosuvannya"
+    },
+    {
+      "person_id": "feed-person:вакуленко віталій леонідович",
+      "defense_id": "feed-rsvr-319",
+      "role": "reviewer",
+      "name_source": "ВАКУЛЕНКО Віталій Леонідович",
+      "source_url": "https://nubip.edu.ua/zakhyst-dysertatsiyi-chertinova-viktora-oleksandrovycha-na-temu-formuvannya-stratehiyi-prosuvannya"
     }
   ],
   "issues": [],
-  "fetch_errors": []
+  "fetch_errors": [],
+  "checked_at": "2026-12-26T13:54:16+00:00"
 }
