@@ -18,7 +18,19 @@ function validate(data,period){
  return data;
 }
 const requestedYear=new URLSearchParams(location.search).get("year");
-let selectedYear=null;
+let selectedYear=null, viewMode="people", statusFilter="all", filteredCouncils=[];
+const currentDate=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day;};
+function dateState(d){return d.date<currentDate()?"past":"planned";}
+function statusBadge(d){const state=dateState(d);return el("span",state==="past"?"Дата минула":d.date===currentDate()?"Сьогодні":"Заплановано","status-badge "+state);}
+function compatibleStatus(d){return statusFilter==="all"||dateState(d)===statusFilter;}
+function cachedRegistry(period){try{const raw=localStorage.getItem("council-registry-v13:"+period);return raw?validate(JSON.parse(raw),period):null;}catch{return null;}}
+function cacheRegistry(data){try{localStorage.setItem("council-registry-v13:"+data.period,JSON.stringify(data));}catch{}}
+function checkedTime(data){return Date.parse(data?.checked_at)||0;}
+function latestRegistry(a,b){if(!a)return b;if(!b)return a;return checkedTime(b)>=checkedTime(a)?b:a;}
+function syncMessage(message){$("syncNotice").textContent=message;$("syncNotice").hidden=!message;}
+function setView(mode,resetSort=true){viewMode=mode==="councils"?"councils":"people"; $("viewPeople").setAttribute("aria-pressed",String(viewMode==="people"));$("viewCouncils").setAttribute("aria-pressed",String(viewMode==="councils"));$("resultsTitle").textContent=viewMode==="people"?"Особи":"Разові ради";$("findTitle").textContent=viewMode==="people"?"Довідник учасників":"Довідник разових рад";const sort=$("sort"),old=sort.value;const options=viewMode==="people"?[["name","За прізвищем"],["count","За кількістю участей"]]:[["date","За датою захисту"],["candidate","За прізвищем здобувача"],["council","За шифром ради"]];sort.replaceChildren(...options.map(([v,t])=>new Option(t,v)));if(!resetSort&&options.some(([v])=>v===old))sort.value=old;}
+function resetQuery(){for(const id of ["search","role","specialty"])$(id).value="";statusFilter="all";}
+
 async function fetchJson(path){
  const response=await fetch(path,{cache:"no-cache"});
  if(!response.ok)throw Error("Не вдалося завантажити "+(path==="periods.json"?"перелік років.":"базу за вибраний рік."));
@@ -39,7 +51,7 @@ function prepareArchive({current,years}){
  }));
  $("archiveEmpty").hidden=archived.length>0;
  $("archiveEmpty").textContent="Архівних років поки немає. Дані за "+current+" рік доступні в поточному довіднику.";
- $("openArchive").disabled=false;
+ $("openArchive").disabled=$("quickArchive").disabled=false;
  if(requestedYear!==null&&!entries.some(([year])=>year===requestedYear)){
   $("archiveBanner").hidden=false;
   $("archivePeriod").textContent="Архів за вибраний рік недоступний.";
@@ -50,7 +62,7 @@ function prepareArchive({current,years}){
  const isArchived=period<current;
  $("archiveBanner").hidden=!isArchived;
  $("archivePeriod").textContent="Архів за "+period+" рік";
- $("periodLabel").textContent=isArchived?"Архів · "+period:period;
+ $("periodLabel").textContent=isArchived?"Архів · "+period:period+" рік";$("periodLabel").hidden=false;
  const picker=$("registryYear");
  if(picker){
   picker.replaceChildren(...entries.sort(([a],[b])=>Number(b)-Number(a)).map(([year])=>new Option(year,year)));
@@ -75,43 +87,41 @@ function mergeDefenseFeed(registry,feed,withdrawn){
  const urlKey=value=>new URL(value).pathname.replace(/\/$/,"");
  const keyOf=record=>councilKey(record.council)||urlKey(record.source_url);
  const removedUrls=new Set((feed?.withdrawn??[]).filter(item=>allowedSource(item.url)).map(item=>urlKey(item.url)));
- const records=new Map(registry.defenses.filter(item=>!window.defenseWithdrawals.contains(withdrawn,item)&&!removedUrls.has(urlKey(item.source_url))).map(item=>[keyOf(item),item]));
+ const records=new Map(registry.defenses.filter(item=>!withdrawn.has(councilKey(item.council,true))&&!removedUrls.has(urlKey(item.source_url))).map(item=>[keyOf(item),item]));
  const people=new Map(registry.persons.map(person=>[person.person_id,person]));
  const personIds=new Map();
  for(const person of people.values())if(!personIds.has(normalize(person.name)))personIds.set(normalize(person.name),person.person_id);
- const participation=registry.participation.slice();
- const memberships=new Map();
- for(const member of participation){
-  const roles=memberships.get(member.defense_id)??new Set();
-  roles.add(member.role);
-  memberships.set(member.defense_id,roles);
- }
+ let participation=registry.participation.slice();
  for(const item of feed?.items??[]){
   const code=councilKey(item.council,item.degree==="PhD");
   if(!code||!allowedSource(item.url)||!item.person||!/^\d{4}-\d{2}-\d{2}$/.test(item.date))continue;
-  const key=code;
   if(withdrawn.has(code)||removedUrls.has(urlKey(item.url))||!item.date.startsWith(registry.period+"-")){
-   records.delete(key);
-   continue;
+   records.delete(code);continue;
   }
-  const existing=records.get(key);
-  const record={...existing,defense_id:existing?.defense_id??"feed-rsvr-"+code,council:"РСВР "+code,date:item.date,
+  const existing=records.get(code);
+  const record={...existing,defense_id:existing?.defense_id??"feed-rsvr-"+code,council:"РСВР "+code,date:item.date,time:item.time||existing?.time||"",
    source_url:item.url,candidate:item.person,candidate_display:existing?.candidate_display||item.person_display||item.person,
    specialty:item.specialty||existing?.specialty||"",topic:item.topic||existing?.topic||""};
-  records.set(key,record);
-  const existingRoles=memberships.get(record.defense_id)??new Set();
-  for(const member of item.council_members??[]){
-   if(!Object.hasOwn(roleNames,member.role)||!member.name?.trim()||existingRoles.has(member.role))continue;
+  records.set(code,record);
+  const members=(Array.isArray(item.council_members)?item.council_members:[]).filter(m=>Object.hasOwn(roleNames,m.role)&&typeof m.name==="string"&&m.name.trim());
+  const unique=[...new Map(members.map(m=>[m.role+":"+normalize(m.name),m])).values()];
+  const previous=participation.filter(m=>m.defense_id===record.defense_id);
+  const oldReviewers=previous.filter(m=>m.role==="reviewer").length;
+  const chairs=unique.filter(m=>m.role==="chair").length,reviewers=unique.filter(m=>m.role==="reviewer").length;
+  // Replace an existing roster only when the official detail page was successfully parsed
+  // and the known chair/reviewer composition is complete; one-reviewer councils are valid.
+  const verified=feed?.complete===true&&item.details_checked===true&&chairs===1&&reviewers>=1&&reviewers<=2&&
+    unique.length===chairs+reviewers&&new Set(unique.map(m=>normalize(m.name))).size===unique.length&&
+    (reviewers>=oldReviewers||code==="310");
+  if(verified)participation=participation.filter(m=>m.defense_id!==record.defense_id);
+  const existingRoles=new Set(previous.map(m=>m.role));
+  for(const member of unique){
+   if(!verified&&existingRoles.has(member.role))continue;
    const name=member.name.trim(),normalized=normalize(name);
    let person_id=personIds.get(normalized);
-   if(!person_id){
-    person_id="feed-person:"+normalized;
-    personIds.set(normalized,person_id);
-    people.set(person_id,{person_id,name});
-   }
-   if(!participation.some(row=>row.person_id===person_id&&row.defense_id===record.defense_id&&row.role===member.role)){
+   if(!person_id){person_id="feed-person:"+normalized;personIds.set(normalized,person_id);people.set(person_id,{person_id,name});}
+   if(!participation.some(row=>row.person_id===person_id&&row.defense_id===record.defense_id&&row.role===member.role))
     participation.push({person_id,defense_id:record.defense_id,role:member.role,name_source:name,source_url:item.url});
-   }
   }
  }
  const defenses=[...records.values()],ids=new Set(defenses.map(record=>record.defense_id));
@@ -121,11 +131,30 @@ function mergeDefenseFeed(registry,feed,withdrawn){
  return {...registry,checked_at:freshest,defenses,participation:activeParticipation,persons:[...people.values()].filter(person=>activePeople.has(person.person_id))};
 }
 async function load(){
- $("error").hidden=$("retry").hidden=true;
+ $("error").hidden=$("retry").hidden=true;syncMessage("");
  try{
   const {period,file}=prepareArchive(await fetchJson("periods.json"));
-  const [registry,withdrawn,feed]=await Promise.all([fetchJson(file),window.defenseWithdrawals.load(),fetchJson(defenseFeedUrl).catch(()=>null)]);
-  database=validate(mergeDefenseFeed(validate(registry,period),Array.isArray(feed?.items)?feed:null,withdrawn),period);
+  const cached=cachedRegistry(period);
+  const [baseResult,withdrawResult,feedResult]=await Promise.allSettled([
+   fetchJson(file).then(data=>validate(data,period)),
+   window.defenseWithdrawals?.load?window.defenseWithdrawals.load():Promise.reject(Error("Статуси захистів недоступні")),
+   fetchJson(defenseFeedUrl)
+  ]);
+  const baseline=baseResult.status==="fulfilled"?baseResult.value:null;
+  const registry=latestRegistry(baseline,cached);
+  if(!registry)throw Error("Повної збереженої бази немає.");
+  const feed=feedResult.status==="fulfilled"?feedResult.value:null;
+  const feedTime=Date.parse(feed?.updated_at)||0;
+  const complete=feed?.complete===true&&Array.isArray(feed.items)&&feed.items.length>0&&feedTime>0&&Number(feed.detail_failures??0)===0&&withdrawResult.status==="fulfilled";
+  if(complete&&feedTime>=checkedTime(registry)){
+   database=validate(mergeDefenseFeed(registry,feed,withdrawResult.value),period);
+   cacheRegistry(database);
+   if(Date.now()-feedTime>8*86400000)syncMessage("Дані з джерела не оновлювалися понад 8 днів. Показано останній перевірений стан.");
+  }else{
+   database=registry;
+   syncMessage("Не вдалося повністю оновити дані. Показано останню збережену базу; нові зміни можуть ще не відображатися.");
+   $("retry").hidden=false;
+  }
   defenses=new Map(database.defenses.map(d=>[d.defense_id,d]));
   participationByPerson=new Map(database.persons.map(p=>[p.person_id,[]]));
   for(const m of database.participation)participationByPerson.get(m.person_id).push({...m,defense:defenses.get(m.defense_id)});
@@ -133,32 +162,58 @@ async function load(){
   $("peopleTotal").textContent=people.length;$("councilsTotal").textContent=defenses.size;
   $("chairsTotal").textContent=database.participation.filter(m=>m.role==="chair").length;
   $("reviewersTotal").textContent=database.participation.filter(m=>m.role==="reviewer").length;
+  $("plannedTotal").textContent=database.defenses.filter(d=>dateState(d)==="planned").length;
+  $("pastTotal").textContent=database.defenses.filter(d=>dateState(d)==="past").length;
   $("specialty").replaceChildren(new Option("Усі спеціальності",""),...Array.from(new Set(database.defenses.map(d=>d.specialty).filter(Boolean))).sort(collator.compare).map(s=>new Option(s,s)));
   const checkedAt=new Date(database.checked_at);
   $("dataDate").hidden=!Number.isFinite(checkedAt.getTime());
   if(!$("dataDate").hidden)$("dataDate").textContent="Базу перевірено "+new Intl.DateTimeFormat("uk-UA",{timeZone:"Europe/Kyiv"}).format(checkedAt);
   restoreFilters();render();
- }catch(error){$("error").textContent=error.message+" Перевірте з’єднання та спробуйте знову.";$("error").hidden=$("retry").hidden=false;$("resultCount").textContent="База недоступна";}
+ }catch(error){$("error").textContent=error.message+" Перевірте з’єднання та спробуйте знову.";$("error").hidden=$("retry").hidden=false;if(!database)$("resultCount").textContent="База недоступна";}
 }
-function restoreFilters(){const params=new URLSearchParams(location.search);for(const id of ["search","role","specialty","sort"]){const value=params.get(id);if(value!==null&&(id==="search"||Array.from($(id).options).some(o=>o.value===value)))$(id).value=value;}}
-function saveFilters(){const params=new URLSearchParams();if(selectedYear!==null)params.set("year",selectedYear);for(const id of ["search","role","specialty","sort"]){const value=$(id).value;if(value&&(id!=="sort"||value!=="name"))params.set(id,value);}history.replaceState(null,"",location.pathname+(params.size?"?"+params:"")+location.hash);}
+function restoreFilters(){
+ const params=new URLSearchParams(location.search);
+ setView(params.get("view")==="councils"?"councils":"people");
+ statusFilter=["planned","past"].includes(params.get("status"))?params.get("status"):"all";
+ for(const id of ["search","role","specialty","sort"]){const value=params.get(id);if(value!==null&&(id==="search"||Array.from($(id).options).some(o=>o.value===value)))$(id).value=value;}
+}
+function saveFilters(){const params=new URLSearchParams();if(selectedYear!==null)params.set("year",selectedYear);if(viewMode==="councils")params.set("view","councils");if(statusFilter!=="all")params.set("status",statusFilter);for(const id of ["search","role","specialty","sort"]){const value=$(id).value;if(value&&(id!=="sort"||value!==(viewMode==="people"?"name":"date")))params.set(id,value);}history.replaceState(null,"",location.pathname+(params.size?"?"+params:"")+location.hash);}
 function matches(person){
  const query=normalize($("search").value),role=$("role").value,specialty=$("specialty").value;
  const tokens=query.split(" ").filter(Boolean);
  return person.memberships.filter(m=>{
-  if(role&&m.role!==role||specialty&&m.defense.specialty!==specialty)return false;
-  const haystack=normalize([person.name,m.defense.council,candidateName(m.defense),m.defense.candidate,m.defense.specialty].join(" "));
+  if(!compatibleStatus(m.defense)||role&&m.role!==role||specialty&&m.defense.specialty!==specialty)return false;
+  const haystack=normalize([person.name,m.defense.council,candidateName(m.defense),m.defense.candidate,m.defense.specialty,m.defense.topic].join(" "));
   return tokens.every(token=>haystack.includes(token));
  });
 }
-function personIcon(){
- const box=el("span",null,"avatar");box.setAttribute("aria-hidden","true");
- const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");
- const circle=document.createElementNS(svg.namespaceURI,"circle");circle.setAttribute("cx","12");circle.setAttribute("cy","8");circle.setAttribute("r","3.5");
- const body=document.createElementNS(svg.namespaceURI,"path");body.setAttribute("d","M5 21v-2a7 7 0 0 1 14 0v2");svg.append(circle,body);box.append(svg);return box;
+function councilMembers(d){return database.participation.filter(m=>m.defense_id===d.defense_id).map(m=>({...m,name:database.persons.find(p=>p.person_id===m.person_id)?.name||m.name_source}));}
+function matchingCouncils(){
+ const tokens=normalize($("search").value).split(" ").filter(Boolean),role=$("role").value,specialty=$("specialty").value;
+ return database.defenses.filter(d=>{
+  if(!compatibleStatus(d)||specialty&&d.specialty!==specialty)return false;
+  const members=councilMembers(d);
+  if(role&&!members.some(m=>m.role===role))return false;
+  const haystack=normalize([d.council,candidateName(d),d.candidate,d.specialty,d.topic,...members.map(m=>m.name)].join(" "));
+  return tokens.every(t=>haystack.includes(t));
+ }).sort((a,b)=>($("sort").value==="candidate"?collator.compare(candidateName(a),candidateName(b)):$("sort").value==="council"?collator.compare(a.council,b.council):a.date.localeCompare(b.date)||String(a.time||"").localeCompare(String(b.time||"")))||collator.compare(a.council,b.council));
+}
+function councilCard(d){
+ const card=el("article",null,"councilCard"),meta=el("div",null,"meta");
+ meta.append(el("strong",d.council),el("span",date(d.date)+(d.time?" · "+d.time:"")),statusBadge(d));
+ card.append(meta,el("h3",candidateName(d)),el("p",d.specialty),el("p",d.topic,"council-topic"));
+ const roles=el("dl"),members=councilMembers(d);
+ for(const role of ["chair","reviewer"]){const names=members.filter(m=>m.role===role).map(m=>m.name);roles.append(el("dt",role==="chair"?"Голова":"Рецензенти"));const dd=el("dd");if(names.length)names.forEach(n=>dd.append(el("div",n)));else dd.textContent="Немає даних";roles.append(dd);}
+ card.append(roles);
+ if(allowedSource(d.source_url)){const link=el("a","Повідомлення про захист ↗","sourceLink");link.href=d.source_url;link.target="_blank";link.rel="noopener noreferrer";card.append(link);}return card;
+}
+function personIcon(memberships){
+ const roles=new Set(memberships.map(m=>m.role));
+ const text=roles.size===2?"Г/Р":roles.has("chair")?"Г":"Р";
+ const box=el("span",text,"role-symbol "+(roles.size===2?"both":roles.has("chair")?"chair":"reviewer"));box.setAttribute("aria-hidden","true");return box;
 }
 function tally(memberships){const chair=memberships.filter(m=>m.role==="chair").length;return {chair,reviewer:memberships.length-chair};}
-function badges(memberships){const counts=tally(memberships),box=el("div",null,"counts");if(counts.chair)box.append(el("span",`Голова ради · ${counts.chair}`,"badge"));if(counts.reviewer)box.append(el("span",`Рецензент · ${counts.reviewer}`,"badge reviewer"));return box;}
+function badges(memberships){const counts=tally(memberships),box=el("div",null,"counts");box.append(el("span","Усього · "+new Set(memberships.map(m=>m.defense_id)).size,"badge total"));if(counts.chair)box.append(el("span",`Голова ради · ${counts.chair}`,"badge"));if(counts.reviewer)box.append(el("span",`Рецензент · ${counts.reviewer}`,"badge reviewer"));return box;}
 const statisticsHeaders=["ПІБ","Усього рад","Як голова","Як рецензент"];
 let statisticsRows=[];
 function renderStatistics(){
@@ -171,9 +226,9 @@ function renderStatistics(){
   }
   return [person.name,councils.size,chairs.size,reviewers.size];
  }).sort((a,b)=>b[1]-a[1]||collator.compare(a[0],b[0]));
- $("openStatistics").disabled=false;
+ $("openStatistics").disabled=$("quickStatistics").disabled=false;
  $("statisticsCount").textContent=database.period+" рік · "+(statisticsRows.length?labelPeople(statisticsRows.length):"За цими умовами нікого не знайдено.");
- $("exportStatistics").disabled=!statisticsRows.length;
+ $("exportStatistics").disabled=$("quickExport").disabled=!statisticsRows.length;
  $("statisticsRows").replaceChildren(...statisticsRows.map(values=>{
   const row=el("tr");
   const name=el("th",values[0]);name.scope="row";row.append(name);
@@ -186,6 +241,7 @@ $("exportStatistics").onclick=()=>{
  const filters=[
   ["Період",database.period],
   ["Пошук",$("search").value.trim()||"Усі записи"],
+  ["Статус за графіком",statusFilter==="planned"?"Заплановані":statusFilter==="past"?"Дата минула":"Усі"],
   ["Роль",roleNames[$("role").value]||"Усі ролі"],
   ["Спеціальність",$("specialty").value||"Усі спеціальності"]
  ];
@@ -193,22 +249,30 @@ $("exportStatistics").onclick=()=>{
 };
 function render(){
  if(!database)return;
- filtered=people.map(person=>({person,memberships:matches(person)})).filter(p=>p.memberships.length);
+ for(const btn of document.querySelectorAll("[data-status]"))btn.setAttribute("aria-pressed",String(btn.dataset.status===statusFilter));
+ const active= viewMode==="councils"?"councils":$("role").value||"people";
+ for(const btn of document.querySelectorAll("[data-overview]"))btn.setAttribute("aria-pressed",String(btn.dataset.overview===active));
+ filteredCouncils=matchingCouncils();
+ const councilIds=new Set(filteredCouncils.map(d=>d.defense_id));
+ filtered=people.map(person=>({person,memberships:viewMode==="people"?matches(person):person.memberships.filter(m=>councilIds.has(m.defense_id)&&(!$("role").value||m.role===$("role").value))})).filter(p=>p.memberships.length);
  filtered.sort((a,b)=>($("sort").value==="count"?b.memberships.length-a.memberships.length:0)||collator.compare(a.person.name,b.person.name));
- $("resultCount").textContent=labelPeople(filtered.length)+" · "+filtered.reduce((sum,p)=>sum+p.memberships.length,0)+" участей";
- $("empty").hidden=filtered.length>0;
+ $("people").hidden=viewMode!=="people";$("councils").hidden=viewMode!=="councils";
+ const count=viewMode==="people"?filtered.length:filteredCouncils.length;
+ $("resultCount").textContent=viewMode==="people"?labelPeople(count)+" · "+filtered.reduce((sum,p)=>sum+p.memberships.length,0)+" участей":count+" "+word(count,["рада","ради","рад"]);
+ $("empty").hidden=count>0;
  renderStatistics();
- $("people").replaceChildren(...filtered.map(({person,memberships})=>{
+ if(viewMode==="councils"){$("people").replaceChildren();$("councils").replaceChildren(...filteredCouncils.map(councilCard));}
+ else{$("councils").replaceChildren();$("people").replaceChildren(...filtered.map(({person,memberships})=>{
   const card=el("button",null,"personCard");card.type="button";card.setAttribute("aria-haspopup","dialog");
   const top=el("div",null,"nameLine"),name=el("span",null,"personName"),parts=person.name.split(" ");
   name.append(el("span",parts[0],"surname"),document.createTextNode(parts.slice(1).join(" ")));
-  top.append(name,personIcon());
+  top.append(name,personIcon(memberships));
   const codes=Array.from(new Set(memberships.map(m=>m.defense.specialty.split(" ")[0]))).sort(collator.compare);
-  const bottom=el("div",null,"cardBottom");
-  bottom.append(el("strong","Переглянути →"));
+  const bottom=el("div",null,"cardBottom");bottom.append(el("strong","Переглянути →"));
   card.append(top,badges(memberships),el("p","Спеціальності: "+codes.join(", "),"specialties"),bottom);
   card.onclick=()=>openProfile(person,memberships);return card;
- }));saveFilters();
+ }));}
+ saveFilters();
 }
 function openProfile(person,memberships){
  $("profileName").textContent=person.name;
@@ -217,7 +281,7 @@ function openProfile(person,memberships){
  $("profileCounts").replaceChildren(badges(memberships));
  $("participations").replaceChildren(...[...memberships].sort((a,b)=>b.defense.date.localeCompare(a.defense.date)||collator.compare(a.defense.candidate,b.defense.candidate)).map(m=>{
   const d=m.defense,article=el("article",null,"participation"),meta=el("div",null,"meta");
-  meta.append(el("span",roleNames[m.role],"badge"+(m.role==="reviewer"?" reviewer":"")),el("span",d.council),el("span",date(d.date)));
+  meta.append(el("span",roleNames[m.role],"badge"+(m.role==="reviewer"?" reviewer":"")),el("span",d.council),el("span",date(d.date)),statusBadge(d));
   article.append(meta,el("h3",candidateName(d)),el("p",d.specialty),el("p",d.topic,"topic"));
   if(allowedSource(d.source_url)){const link=el("a","Повідомлення про захист ↗","sourceLink");link.href=d.source_url;link.target="_blank";link.rel="noopener noreferrer";article.append(link);}return article;
  }));
@@ -226,7 +290,19 @@ function openProfile(person,memberships){
 $("close").onclick=()=>$("profile").close();
 $("profile").addEventListener("click",event=>{if(event.target===$("profile")){const r=$("profile").getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)$("profile").close();}});
 $("search").oninput=render;for(const id of ["role","specialty","sort"])$(id).onchange=render;
-$("reset").onclick=()=>{$("search").value=$("role").value=$("specialty").value="";$("sort").value="name";render();};
+$("reset").onclick=()=>{resetQuery();setView(viewMode);render();};
+$("viewPeople").onclick=()=>{setView("people");render();};
+$("viewCouncils").onclick=()=>{setView("councils");render();};
+for(const btn of document.querySelectorAll("[data-status]"))btn.onclick=()=>{statusFilter=btn.dataset.status;render();};
+for(const btn of document.querySelectorAll("[data-overview]"))btn.onclick=()=>{
+ if(!database)return;resetQuery();const kind=btn.dataset.overview;
+ setView(kind==="councils"?"councils":"people");
+ if(kind==="chair"||kind==="reviewer")$("role").value=kind;render();
+ $("resultsTitle").scrollIntoView({block:"start",behavior:"auto"});
+};
+$("quickStatistics").onclick=()=>$("openStatistics").click();
+$("quickExport").onclick=()=>$("exportStatistics").click();
+$("quickArchive").onclick=()=>$("openArchive").click();
 $("retry").onclick=load;
 function offlineStatus(){ $("offlineStatus").textContent=navigator.onLine?"":"Ви без інтернету. Відкрито збережену версію бази.";}
 window.addEventListener("online",offlineStatus);window.addEventListener("offline",offlineStatus);offlineStatus();
