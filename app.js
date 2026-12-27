@@ -207,10 +207,26 @@ function councilCard(d){
  card.append(roles);
  if(allowedSource(d.source_url)){const link=el("a","Повідомлення про захист ↗","sourceLink");link.href=d.source_url;link.target="_blank";link.rel="noopener noreferrer";card.append(link);}return card;
 }
+function roleGlyph(role){
+ const ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");
+ for(const [k,v] of Object.entries({viewBox:"0 0 24 24",width:"20",height:"20",fill:"none",stroke:"currentColor","stroke-width":"1.7","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true",focusable:"false"}))svg.setAttribute(k,v);
+ const paths=role==="chair"
+  ? ["M7 11v-1a5 3 0 0 1 10 0v1","M4 12h16l-2 4H6z","M9 16v5m6-5v5M7 21h10"]
+  : ["M14 3H5v18h14V8z","M14 3v5h5","m8 14 3 3 5-6"];
+ if(role==="chair"){
+  const head=document.createElementNS(ns,"circle");head.setAttribute("cx","12");head.setAttribute("cy","4");head.setAttribute("r","2.5");svg.append(head);
+ }
+ for(const d of paths){const path=document.createElementNS(ns,"path");path.setAttribute("d",d);svg.append(path);}
+ return svg;
+}
 function personIcon(memberships){
  const roles=new Set(memberships.map(m=>m.role));
- const text=roles.size===2?"Г/Р":roles.has("chair")?"Г":"Р";
- const box=el("span",text,"role-symbol "+(roles.size===2?"both":roles.has("chair")?"chair":"reviewer"));box.setAttribute("aria-hidden","true");return box;
+ const both=roles.has("chair")&&roles.has("reviewer");
+ const box=el("span",null,"role-symbol "+(both?"both":roles.has("chair")?"chair":"reviewer"));
+ box.setAttribute("aria-hidden","true");
+ if(roles.has("chair"))box.append(roleGlyph("chair"));
+ if(roles.has("reviewer"))box.append(roleGlyph("reviewer"));
+ return box;
 }
 function tally(memberships){const chair=memberships.filter(m=>m.role==="chair").length;return {chair,reviewer:memberships.length-chair};}
 function badges(memberships){const counts=tally(memberships),box=el("div",null,"counts");box.append(el("span","Усього · "+new Set(memberships.map(m=>m.defense_id)).size,"badge total"));if(counts.chair)box.append(el("span",`Голова ради · ${counts.chair}`,"badge"));if(counts.reviewer)box.append(el("span",`Рецензент · ${counts.reviewer}`,"badge reviewer"));return box;}
