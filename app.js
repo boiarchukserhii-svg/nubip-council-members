@@ -71,7 +71,7 @@ for(const [dialog,open,close] of [["statistics","openStatistics","closeStatistic
 }
 const defenseFeedUrl="/nubip-defenses/data.json";
 function mergeDefenseFeed(registry,feed,withdrawn){
- const councilKey=value=>String(value??"").trim().match(/^РСВР\s+([1-9]\d*)$/iu)?.[1];
+ const councilKey=(value,allowBare=false)=>{const text=String(value??"").trim();return text.match(/^РСВР\s+([1-9]\d*)$/iu)?.[1]||(allowBare?text.match(/^([1-9]\d*)$/u)?.[1]:undefined);};
  const urlKey=value=>new URL(value).pathname.replace(/\/$/,"");
  const keyOf=record=>councilKey(record.council)||urlKey(record.source_url);
  const removedUrls=new Set((feed?.withdrawn??[]).filter(item=>allowedSource(item.url)).map(item=>urlKey(item.url)));
@@ -87,7 +87,7 @@ function mergeDefenseFeed(registry,feed,withdrawn){
   memberships.set(member.defense_id,roles);
  }
  for(const item of feed?.items??[]){
-  const code=councilKey(item.council);
+  const code=councilKey(item.council,item.degree==="PhD");
   if(!code||!allowedSource(item.url)||!item.person||!/^\d{4}-\d{2}-\d{2}$/.test(item.date))continue;
   const key=code;
   if(withdrawn.has(code)||removedUrls.has(urlKey(item.url))||!item.date.startsWith(registry.period+"-")){
