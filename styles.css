@@ -35,3 +35,53 @@ footer{margin-top:32px!important;display:block;padding-top:22px!important}.foote
  .end-actions button{min-width:0;padding:8px 4px;font-size:clamp(12px,3.5vw,14px);line-height:1.2;white-space:nowrap}
  .end-actions .mobile-button-line{display:block}
 }
+
+/* Довідник 2027: компактний робочий інтерфейс */
+.top{padding:20px 0}
+.subtitle{margin:5px 0 0;font-size:13px}
+.overview{margin:20px 0;gap:12px}
+.overview>button{display:block;text-align:left;background:#f8fbff;border:1px solid var(--line);border-top:3px solid #83b9e5;border-radius:13px;padding:15px 19px;box-shadow:0 2px 5px #286aa00a;transition:background .15s,border-color .15s}
+.overview>button:hover,.overview>button:focus-visible{background:#e8f3ff;border-color:#81b4e0}
+.overview>button[aria-pressed="true"]{border-color:#4b91ca;background:#e8f3ff}
+.overview span{color:#425e79;font-weight:400}
+.overview strong{font-size:31px;margin-top:4px}
+.panel.filters{padding:19px 22px}
+.filterGrid{grid-template-columns:minmax(90px,.65fr) minmax(185px,2.25fr) minmax(125px,1.12fr) minmax(185px,1.7fr) minmax(150px,1.2fr);gap:10px;margin-top:16px}
+.filterGrid label{gap:5px}
+.filterGrid input,.filterGrid select{min-height:44px;padding:9px 10px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:17px}
+.view-switch,.status-switch{display:flex;gap:4px;background:#f1f6fb;border:1px solid #d4e5f5;padding:4px;border-radius:11px}
+.view-switch button,.status-switch button{border-color:transparent;background:transparent;min-height:34px;padding:6px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.view-switch button[aria-pressed="true"],.status-switch button[aria-pressed="true"]{background:#24669f;color:white;border-color:#24669f}
+.status-switch span{margin-left:4px;font-weight:700}
+.status-note{font-size:12px;color:#516b85;margin:7px 0 0}
+.quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:8px;margin-top:13px}
+.quick-actions button{min-height:41px;padding:8px 10px;background:#f8fbff}
+.quick-actions button:disabled{opacity:.55;cursor:default}
+.sync-notice{font-size:13px;line-height:1.45;padding:12px 15px;background:#fff6e0;border:1px solid #e7c376;border-radius:10px;color:#664e1b;margin:12px 0}
+.resultsHead{margin:20px 0 12px}
+.personCard{padding:16px 18px;gap:10px;min-width:0}
+.personName{font-size:17px;color:#174c7c}
+.personName .surname{color:#174c7c}
+.personCard .specialties{color:#455f79}
+.cardBottom{padding-top:8px}
+.role-symbol{min-width:37px;padding:7px 8px;border-radius:8px;line-height:1;text-align:center;font-size:15px;background:#e2effb;color:#174c7c;font-weight:700;flex-shrink:0}
+.role-symbol.reviewer{background:#e4f2ed;color:#205e50}
+.role-symbol.both{background:#e9eaf8;color:#4b4d85}
+.badge{color:#194978;background:#e3edf8;font-size:12px}
+.badge.reviewer{color:#205e50;background:#e3f1ec}
+.badge.total{color:#3b5271;background:#edf1f6}
+.councilGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.councilCard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 19px;min-width:0;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 5px #193c6510}
+.councilCard .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:#415d78}
+.councilCard h3{margin:0;font-size:18px;color:#174c7c;overflow-wrap:anywhere}
+.councilCard p{margin:0;color:#455f79;font-size:14px;line-height:1.45}
+.councilCard .council-topic{font-size:13px}
+.councilCard dl{margin:3px 0 0;display:grid;grid-template-columns:minmax(80px,auto) 1fr;gap:6px 12px;border-top:1px solid #e6edf4;padding-top:11px;font-size:13px}
+.councilCard dt{color:#45617c;font-weight:700}
+.councilCard dd{margin:0;overflow-wrap:anywhere}
+.councilCard .sourceLink{margin-top:auto;padding-top:9px}
+.status-badge{border-radius:7px;background:#e4f0ff;color:#205e96;font-size:12px;padding:5px 8px;font-weight:700}
+.status-badge.past{background:#e6f2ed;color:#275e50}
+@media(max-width:1000px){.filterGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.filterGrid .searchLabel{grid-column:1/-1;grid-row:1}.toolbar{align-items:flex-start;justify-content:flex-start}.status-switch{flex-wrap:wrap}}
+@media(max-width:640px){.top{padding:16px 0}.top .wrap{gap:12px}.overview{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0;gap:8px}.overview>button{padding:12px}.overview strong{font-size:27px}.overview span{font-size:12px}.panel.filters{padding:14px}.filterGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.filterGrid>label:last-child{grid-column:auto}.filterGrid input,.filterGrid select{font-size:14px}.view-switch,.status-switch{width:100%;display:flex;flex-wrap:wrap}.view-switch button,.status-switch button{flex:1;min-width:0;white-space:normal;font-size:13px;padding:6px 5px}.status-switch span{display:block;margin:0}.status-note{font-size:11px}.quick-actions{grid-template-columns:minmax(0,1.8fr) minmax(0,1.05fr) minmax(0,.8fr);gap:6px}.quick-actions button{min-width:0;white-space:normal;font-size:12px;padding:7px 4px;line-height:1.2}.quick-actions .mobile-button-line{display:block}.councilGrid{grid-template-columns:1fr}.councilCard{padding:14px}.personCard{padding:14px 15px}.personName{font-size:16px}.statistics table{min-width:0;table-layout:fixed;font-size:12px}.statistics th:first-child{width:46%;overflow-wrap:anywhere}.statistics th:not(:first-child),.statistics td{padding:6px 4px;font-size:11px;white-space:normal;overflow-wrap:anywhere}.statistics th:first-child{padding:6px 4px}.statistics-table{max-height:60dvh}}
