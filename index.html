@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#dceeff"><meta name="description" content="Голови разових рад і рецензенти НУБіП України. Пошук за особою, спеціальністю та участю у захистах.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://firestore.googleapis.com; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com https://apis.google.com; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Разові ради НУБіП України</title>
 <link rel="stylesheet" href="styles.css?v=15"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="icon" href="icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png?v=2">
-<script src="xlsx-export.js" defer></script>
 <script src="https://boiarchukserhii-svg.github.io/nubip-defenses/defense-withdrawals.js?v=1"></script>
-<script src="app.js?v=registry-15" defer></script>
+<script src="app.js?v=registry-16" defer></script>
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="brand"><img src="icon.svg?v=2" width="52" height="52" alt=""><div><h1>Разові ради НУБіП України</h1><p class="subtitle" id="periodLabel" hidden></p></div></div><nav aria-label="Посилання"><a class="button" href="https://boiarchukserhii-svg.github.io/nubip-defenses/">← До застосунку «Захисти НУБіП»</a><button id="install" hidden>Встановити застосунок</button></nav></div></header>
+<header class="top"><div class="wrap"><div class="brand"><img src="icon.svg?v=2" width="52" height="52" alt=""><div><h1>Разові ради НУБіП України</h1><p class="subtitle" id="periodLabel" hidden></p></div></div><nav aria-label="Посилання"><a class="button" href="https://boiarchukserhii-svg.github.io/nubip-defenses/">← До застосунку «Захисти НУБіП»</a><button id="install" hidden>Встановити застосунок</button><button id="ownerLogin" type="button" disabled>Вхід власника</button><button id="ownerLogout" type="button" hidden>Вийти</button></nav></div></header>
 <main class="wrap">
+<p id="ownerStatus" class="message" role="status" hidden></p>
 <p id="archiveBanner" class="message archive-banner" hidden><span id="archivePeriod"></span><a class="button" href="./">До поточного року</a></p>
 <section class="overview" id="overview" aria-label="Підсумки">
 <button type="button" data-overview="people"><span>Особи в довіднику</span><strong id="peopleTotal">—</strong></button>
@@ -23,14 +23,9 @@
 <section class="panel filters" aria-labelledby="findTitle"><div class="sectionTitle"><div><h2 id="findTitle">Довідник учасників</h2></div><button id="reset" class="quiet">Скинути фільтри</button></div><div class="filterGrid"><label>Рік захисту<select id="registryYear" disabled></select></label><label class="searchLabel">Пошук<input id="search" type="search" placeholder="ПІБ, рада або здобувач" autocomplete="off"></label><label>Роль<select id="role"><option value="">Усі ролі</option><option value="chair">Голова ради</option><option value="reviewer">Рецензент</option></select></label><label>Спеціальність<select id="specialty"><option value="">Усі спеціальності</option></select></label><label>Сортування<select id="sort"><option value="name">За прізвищем</option><option value="count">За кількістю участей</option></select></label></div><div class="toolbar"><div class="view-switch" role="group" aria-label="Режим перегляду"><button id="viewPeople" type="button" aria-pressed="true">Особи</button><button id="viewCouncils" type="button" aria-pressed="false">Разові ради</button></div>
 <div class="status-switch" role="group" aria-label="Статус за графіком"><button type="button" data-status="all" aria-pressed="true">Усі</button><button type="button" data-status="planned" aria-pressed="false">Заплановані <span id="plannedTotal">—</span></button><button type="button" data-status="past" aria-pressed="false">Дата минула <span id="pastTotal">—</span></button></div></div>
 <p class="status-note">Статус за датою в графіку; минула дата не підтверджує фактичне проведення.</p>
-<nav class="quick-actions" aria-label="Швидкий доступ"><button id="quickStatistics" type="button" disabled>Статистика участі <span class="mobile-button-line">в радах</span></button><button id="quickExport" type="button" disabled>Експорт <span class="mobile-button-line">в Excel</span></button><button id="quickArchive" type="button" disabled>Архів</button></nav></section>
+<nav id="ownerActions" class="quick-actions" aria-label="Інструменти власника" hidden><button id="quickStatistics" type="button" disabled>Статистика участі <span class="mobile-button-line">в радах</span></button><button id="quickExport" type="button" disabled>Експорт <span class="mobile-button-line">в Excel</span></button><button id="quickArchive" type="button" disabled>Архів</button></nav></section>
 <section aria-labelledby="resultsTitle"><div class="resultsHead"><h2 id="resultsTitle">Особи</h2><p id="resultCount" role="status" aria-live="polite">Завантаження бази…</p></div><p id="error" class="message error" role="alert" hidden></p><button id="retry" hidden>Спробувати знову</button><p id="empty" class="message" hidden>За цими умовами нічого не знайдено. Змініть пошук або скиньте фільтри.</p><div id="people" class="peopleGrid"></div><div id="councils" class="councilGrid" hidden></div></section>
 <p id="offlineStatus" class="offlineStatus" role="status"></p>
-<nav class="end-actions" aria-label="Статистика та архів">
-<button id="openStatistics" type="button" aria-haspopup="dialog" disabled>Статистика участі <span class="mobile-button-line">в радах</span></button>
-<button id="exportStatistics" type="button" disabled>Експорт <span class="mobile-button-line">в Excel</span></button>
-<button id="openArchive" type="button" aria-haspopup="dialog" disabled>Архів</button>
-</nav>
 </main>
 <footer class="wrap"><div class="footerButtons"><span id="dataDate" class="footerBadge"></span><a class="button" href="https://nubip.edu.ua/defend" target="_blank" rel="noopener noreferrer">← До повідомлень про захист</a><a class="button departmentLink" href="https://nubip.edu.ua/department/viddil-aspirantury-doktorantury-ta-atestatsiyi-naukovykh-kadriv">← До сторінки відділу аспірантури, докторантури та атестації наукових кадрів</a><span class="footerBadge copyright">© <strong>Сергій БОЯРЧУК</strong>, 2026</span></div></footer>
 <dialog id="profile" aria-labelledby="profileName"><div class="dialogHead"><div><p class="eyebrow">КАРТКА ОСОБИ</p><h2 id="profileName"></h2></div><button id="close" class="close" aria-label="Закрити картку">✕</button></div><p id="profileScope" class="filterNote"></p><div id="profileCounts" class="profileCounts"></div><div id="participations"></div></dialog>
