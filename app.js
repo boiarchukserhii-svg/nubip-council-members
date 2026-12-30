@@ -9,6 +9,25 @@ const labelPeople=n=>`${n} ${word(n,["особа","особи","осіб"])}`;
 const el=(tag,text,className)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(className)node.className=className;return node;};
 const candidateName=defense=>defense.candidate_display||defense.candidate;
 let database, people=[],defenses=new Map(), participationByPerson=new Map(),filtered=[],installPrompt;
+let ownerAccess=false, ownerAuth=null;
+function ownerMessage(message){$("ownerStatus").textContent=message;$("ownerStatus").hidden=!message;}
+function setOwnerAccess(allowed){
+ ownerAccess=allowed===true;
+ $("ownerActions").hidden=!ownerAccess;
+ $("ownerLogin").hidden=ownerAccess;
+ $("ownerLogout").hidden=!ownerAccess;
+ if(!ownerAccess){for(const id of ["statistics","archive"]){const dialog=$(id);if(dialog.open)dialog.close();} statisticsRows=[];$("statisticsRows").replaceChildren();$("quickStatistics").disabled=$("quickExport").disabled=true;}
+ else if(database)renderStatistics();
+}
+async function setupOwner(){
+ try{
+  ownerAuth=await import("./owner-auth.js?v=16");
+  ownerAuth.observeOwner((allowed,message)=>{setOwnerAccess(allowed);ownerMessage(message||"");});
+  $("ownerLogin").disabled=false;
+ }catch{ownerMessage("Вхід власника тимчасово недоступний. Публічний довідник працює без входу.");}
+}
+$("ownerLogin").onclick=async()=>{if(!ownerAuth)return;const btn=$("ownerLogin");btn.disabled=true;ownerMessage("");try{await ownerAuth.login();}catch(e){ownerMessage("Не вдалося увійти через Google. Спробуйте ще раз.");}finally{btn.disabled=false;}};
+$("ownerLogout").onclick=async()=>{if(!ownerAuth)return;setOwnerAccess(false);try{await ownerAuth.logout();ownerMessage("");}catch{ownerMessage("Не вдалося завершити сесію. Оновіть сторінку.");}};
 $("role").replaceChildren(new Option("Усі ролі",""),new Option("Голова ради","chair"),new Option("Рецензент","reviewer"));
 function allowedSource(url){try{const u=new URL(url);return u.protocol==="https:"&&["nubip.edu.ua","www.nubip.edu.ua"].includes(u.hostname);}catch{return false;}}
 function validate(data,period){
@@ -51,7 +70,7 @@ function prepareArchive({current,years}){
  }));
  $("archiveEmpty").hidden=archived.length>0;
  $("archiveEmpty").textContent="Архівних років поки немає. Дані за "+current+" рік доступні в поточному довіднику.";
- $("openArchive").disabled=$("quickArchive").disabled=false;
+ $("quickArchive").disabled=false;
  if(requestedYear!==null&&!entries.some(([year])=>year===requestedYear)){
   $("archiveBanner").hidden=false;
   $("archivePeriod").textContent="Архів за вибраний рік недоступний.";
@@ -77,8 +96,8 @@ function prepareArchive({current,years}){
  $("overview").setAttribute("aria-label","Підсумки за "+period+" рік");
  return {period,file:years[period]};
 }
-for(const [dialog,open,close] of [["statistics","openStatistics","closeStatistics"],["archive","openArchive","closeArchive"]]){
- $(open).onclick=()=>$(dialog).showModal();
+for(const [dialog,open,close] of [["statistics","quickStatistics","closeStatistics"],["archive","quickArchive","closeArchive"]]){
+ $(open).onclick=()=>{if(ownerAccess)$(dialog).showModal();};
  $(close).onclick=()=>$(dialog).close();
 }
 const defenseFeedUrl="/nubip-defenses/data.json";
@@ -233,6 +252,7 @@ function badges(memberships){const counts=tally(memberships),box=el("div",null,"
 const statisticsHeaders=["ПІБ","Усього рад","Як голова","Як рецензент"];
 let statisticsRows=[];
 function renderStatistics(){
+ if(!ownerAccess)return;
  statisticsRows=filtered.map(({person,memberships})=>{
   const councils=new Set(), chairs=new Set(), reviewers=new Set();
   for(const membership of memberships){
@@ -242,9 +262,9 @@ function renderStatistics(){
   }
   return [person.name,councils.size,chairs.size,reviewers.size];
  }).sort((a,b)=>b[1]-a[1]||collator.compare(a[0],b[0]));
- $("openStatistics").disabled=$("quickStatistics").disabled=false;
+ $("quickStatistics").disabled=false;
  $("statisticsCount").textContent=database.period+" рік · "+(statisticsRows.length?labelPeople(statisticsRows.length):"За цими умовами нікого не знайдено.");
- $("exportStatistics").disabled=$("quickExport").disabled=!statisticsRows.length;
+ $("quickExport").disabled=!statisticsRows.length;
  $("statisticsRows").replaceChildren(...statisticsRows.map(values=>{
   const row=el("tr");
   const name=el("th",values[0]);name.scope="row";row.append(name);
@@ -252,8 +272,8 @@ function renderStatistics(){
   return row;
  }));
 }
-$("exportStatistics").onclick=()=>{
- if(!statisticsRows.length)return;
+$("quickExport").onclick=async()=>{
+ if(!ownerAccess||!statisticsRows.length)return;
  const filters=[
   ["Період",database.period],
   ["Пошук",$("search").value.trim()||"Усі записи"],
@@ -261,7 +281,7 @@ $("exportStatistics").onclick=()=>{
   ["Роль",roleNames[$("role").value]||"Усі ролі"],
   ["Спеціальність",$("specialty").value||"Усі спеціальності"]
  ];
- downloadCouncilWorkbook(database.period,[statisticsHeaders,...statisticsRows],filters);
+ try{const {downloadCouncilWorkbook}=await import("./xlsx-export.js?v=16");if(ownerAccess&&statisticsRows.length)downloadCouncilWorkbook(database.period,[statisticsHeaders,...statisticsRows],filters);}catch{ownerMessage("Експорт тимчасово недоступний.");}
 };
 function render(){
  if(!database)return;
@@ -316,9 +336,6 @@ for(const btn of document.querySelectorAll("[data-overview]"))btn.onclick=()=>{
  if(kind==="chair"||kind==="reviewer")$("role").value=kind;render();
  $("resultsTitle").scrollIntoView({block:"start",behavior:"auto"});
 };
-$("quickStatistics").onclick=()=>$("openStatistics").click();
-$("quickExport").onclick=()=>$("exportStatistics").click();
-$("quickArchive").onclick=()=>$("openArchive").click();
 $("retry").onclick=load;
 function offlineStatus(){ $("offlineStatus").textContent=navigator.onLine?"":"Ви без інтернету. Відкрито збережену версію бази.";}
 window.addEventListener("online",offlineStatus);window.addEventListener("offline",offlineStatus);offlineStatus();
@@ -327,3 +344,4 @@ $("install").onclick=async()=>{if(!installPrompt)return;await installPrompt.prom
 window.addEventListener("appinstalled",()=>{$("install").hidden=true;installPrompt=null;});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("service-worker.js").catch(()=>{$("offlineStatus").textContent="Автономне збереження недоступне у цьому браузері.";});
 load();
+setupOwner();
