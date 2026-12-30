@@ -79,7 +79,7 @@ function councilWorkbookZip(files){
  return new Blob([...contents,...directory,end.bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
 }
 
-function downloadCouncilWorkbook(period,rows,filters){
+export function downloadCouncilWorkbook(period,rows,filters){
  const link=document.createElement("a");
  link.href=URL.createObjectURL(councilWorkbook(rows,filters));
  link.download="uchast-u-radakh-"+period+".xlsx";
